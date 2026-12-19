@@ -1,0 +1,35 @@
+name: flutter_picker_core
+description: "image、video、audio"
+version: 0.0.1
+publish_to: 'none'
+homepage: https://github.com/lsmya/flutter-picker-core
+repository: https://github.com/lsmya/flutter-picker-core
+issue_tracker: https://github.com/lsmya/flutter-picker-core/issues
+
+environment:
+  sdk: ^3.11.5
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 折叠屏（iPhone Duo）铰链状态识别
+  foldable: ^1.0.5
+  # 相册媒体访问（pub 官方包，含鸿蒙实现）
+  photo_manager: ^3.12.0
+  file_picker: ^13.6.3
+  # 视频播放（OHOS 适配分支）
+  video_player:
+    git:
+      url: https://gitcode.com/openharmony-sig/flutter_packages.git
+      path: packages/video_player/video_player
+      ref: video_player-v2.14.0-ohos-1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
