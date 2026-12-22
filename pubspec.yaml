@@ -1,6 +1,6 @@
 name: flutter_picker_core
 description: "基于 photo_manager 封装的 Flutter 媒体选择器，提供图片、视频、音频统一选择、微信风格 UI 与链式 Builder API，支持 Android / iOS / OpenHarmony。"
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/lsmya/flutter-picker-core
 repository: https://github.com/lsmya/flutter-picker-core
 issue_tracker: https://github.com/lsmya/flutter-picker-core/issues
