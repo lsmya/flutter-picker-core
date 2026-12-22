@@ -33,12 +33,20 @@
 
 ## 安装
 
-在宿主工程的 `pubspec.yaml` 中添加本地路径依赖：
+在宿主工程的 `pubspec.yaml` 中添加依赖：
+
+```yaml
+dependencies:
+  flutter_picker_core: ^1.0.0
+```
+
+或以 git 方式接入：
 
 ```yaml
 dependencies:
   flutter_picker_core:
-    path: ../flutter-picker-core
+    git:
+      url: git@github.com:lsmya/flutter-picker-core.git
 ```
 
 安装依赖：
@@ -49,9 +57,8 @@ flutter pub get
 
 说明：
 
-- 本包当前 `publish_to: none`，用于仓库内/私有方式接入。
 - `photo_manager`、`file_picker`、`video_player` 已作为内部依赖声明，业务侧通常无需重复添加。
-- `video_player` 使用 OpenHarmony 适配版本 `video_player-v2.14.0-ohos-1.0.0`，要求较新的 Flutter/Dart SDK。
+- **鸿蒙端视频播放**：pub.dev 上的 `video_player` 不含 OpenHarmony 实现，鸿蒙工程需在 `pubspec.yaml` 中叠加 SIG 适配版（见下方 [OpenHarmony 配置](#openharmony-modulejson5)）。
 
 ## 快速开始
 
@@ -217,6 +224,21 @@ iOS 纯音频选择（`chooseAudio` / `chooseAudios`）会自动打开系统“�
 ```json5
 { "name": "ohos.permission.INTERNET" }
 ```
+
+#### 鸿蒙端视频播放叠加配置
+
+pub.dev 的 `video_player` 不包含 OpenHarmony 实现，鸿蒙工程需要在宿主 `pubspec.yaml` 中通过 `dependency_overrides` 叠加 OpenHarmony SIG 适配版（含 `video_player_ohos` 鸿蒙播放实现及关键修复）：
+
+```yaml
+dependency_overrides:
+  video_player:
+    git:
+      url: https://gitcode.com/openharmony-sig/flutter_packages.git
+      path: packages/video_player/video_player
+      ref: video_player-v2.14.0-ohos-1.0.0
+```
+
+> 不叠加该配置时，Android / iOS 不受任何影响；仅鸿蒙端 `openVideo` 无法播放。待 `video_player_ohos`（≥1.0.1）发布到 pub.dev 后，将改为直接依赖 hosted 双包，届时可移除该 override。
 
 ## 核心概念
 

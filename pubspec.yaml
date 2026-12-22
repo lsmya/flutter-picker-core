@@ -1,7 +1,6 @@
 name: flutter_picker_core
-description: "image、video、audio"
-version: 0.0.1
-publish_to: 'none'
+description: "基于 photo_manager 封装的 Flutter 媒体选择器，提供图片、视频、音频统一选择、微信风格 UI 与链式 Builder API，支持 Android / iOS / OpenHarmony。"
+version: 1.0.0
 homepage: https://github.com/lsmya/flutter-picker-core
 repository: https://github.com/lsmya/flutter-picker-core
 issue_tracker: https://github.com/lsmya/flutter-picker-core/issues
@@ -19,12 +18,8 @@ dependencies:
   # 相册媒体访问（pub 官方包，含鸿蒙实现）
   photo_manager: ^3.12.0
   file_picker: ^13.6.3
-  # 视频播放（OHOS 适配分支）
-  video_player:
-    git:
-      url: https://gitcode.com/openharmony-sig/flutter_packages.git
-      path: packages/video_player/video_player
-      ref: video_player-v2.14.0-ohos-1.0.0
+  # 视频播放（hosted 官方包；鸿蒙端由宿主工程 dependency_overrides 叠加 SIG 适配版，见 README）
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:

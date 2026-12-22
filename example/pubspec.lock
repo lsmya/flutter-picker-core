@@ -252,7 +252,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.0.1"
+    version: "1.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -478,7 +478,7 @@ packages:
     source: hosted
     version: "2.4.0"
   video_player:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "packages/video_player/video_player"
       ref: "video_player-v2.14.0-ohos-1.0.0"
