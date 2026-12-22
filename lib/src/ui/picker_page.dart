@@ -172,9 +172,15 @@ class _PickerPageState extends State<PickerPage> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 180),
-                child: Text(albumName, overflow: TextOverflow.ellipsis),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 180),
+                  child: Text(
+                    albumName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
               Icon(
                 _controller.isAlbumPanelVisible
